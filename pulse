@@ -1,0 +1,275 @@
+import SwiftUI
+
+@main
+struct PulseApp: App {
+    var body: some Scene {
+        WindowGroup {
+            HomeView()
+        }
+    }
+}
+
+
+import Foundation
+
+struct Conversation: Identifiable {
+    let id = UUID()
+    let username: String
+    let status: String
+    let time: String
+}
+
+import SwiftUI
+
+struct HomeView: View {
+
+    @State private var conversations: [Conversation] = [
+        Conversation(username: "Emma", status: "📸 Photo reçue", time: "2 min"),
+        Conversation(username: "Lucas", status: "💬 Salut !", time: "8 min"),
+        Conversation(username: "Sarah", status: "🎥 Vidéo ouverte", time: "Hier")
+    ]
+
+    @State private var showCreateMenu = false
+
+    var body: some View {
+        NavigationStack {
+
+            ZStack {
+
+                Color(.systemBackground)
+                    .ignoresSafeArea()
+
+                VStack(spacing: 0) {
+
+                    header
+
+                    ScrollView {
+                        LazyVStack(spacing: 12) {
+
+                            ForEach(conversations) { conversation in
+                                ConversationRow(conversation: conversation)
+                            }
+                        }
+                        .padding()
+                    }
+                }
+
+                VStack {
+                    Spacer()
+
+                    Button {
+                        withAnimation(.spring()) {
+                            showCreateMenu.toggle()
+                        }
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.system(size: 24, weight: .semibold))
+                            .foregroundColor(.white)
+                            .frame(width: 65, height: 65)
+                            .background(.blue)
+                            .clipShape(Circle())
+                            .shadow(radius: 10)
+                    }
+                    .padding(.bottom, 30)
+                }
+
+                if showCreateMenu {
+                    CreateMenu(showMenu: $showCreateMenu)
+                }
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack {
+
+            Text("Pulse")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+
+            Spacer()
+
+            Button {} label: {
+                Image(systemName: "magnifyingglass")
+                    .font(.title3)
+            }
+
+            Button {} label: {
+                Image(systemName: "person.badge.plus")
+                    .font(.title3)
+            }
+        }
+        .padding()
+    }
+}
+
+
+import SwiftUI
+
+struct HomeView: View {
+
+    @State private var conversations: [Conversation] = [
+        Conversation(username: "Emma", status: "📸 Photo reçue", time: "2 min"),
+        Conversation(username: "Lucas", status: "💬 Salut !", time: "8 min"),
+        Conversation(username: "Sarah", status: "🎥 Vidéo ouverte", time: "Hier")
+    ]
+
+    @State private var showCreateMenu = false
+
+    var body: some View {
+        NavigationStack {
+
+            ZStack {
+
+                Color(.systemBackground)
+                    .ignoresSafeArea()
+
+                VStack(spacing: 0) {
+
+                    header
+
+                    ScrollView {
+                        LazyVStack(spacing: 12) {
+
+                            ForEach(conversations) { conversation in
+                                ConversationRow(conversation: conversation)
+                            }
+                        }
+                        .padding()
+                    }
+                }
+
+                VStack {
+                    Spacer()
+
+                    Button {
+                        withAnimation(.spring()) {
+                            showCreateMenu.toggle()
+                        }
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.system(size: 24, weight: .semibold))
+                            .foregroundColor(.white)
+                            .frame(width: 65, height: 65)
+                            .background(.blue)
+                            .clipShape(Circle())
+                            .shadow(radius: 10)
+                    }
+                    .padding(.bottom, 30)
+                }
+
+                if showCreateMenu {
+                    CreateMenu(showMenu: $showCreateMenu)
+                }
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack {
+
+            Text("Pulse")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+
+            Spacer()
+
+            Button {} label: {
+                Image(systemName: "magnifyingglass")
+                    .font(.title3)
+            }
+
+            Button {} label: {
+                Image(systemName: "person.badge.plus")
+                    .font(.title3)
+            }
+        }
+        .padding()
+    }
+}
+
+
+
+import SwiftUI
+
+struct HomeView: View {
+
+    @State private var conversations: [Conversation] = [
+        Conversation(username: "Emma", status: "📸 Photo reçue", time: "2 min"),
+        Conversation(username: "Lucas", status: "💬 Salut !", time: "8 min"),
+        Conversation(username: "Sarah", status: "🎥 Vidéo ouverte", time: "Hier")
+    ]
+
+    @State private var showCreateMenu = false
+
+    var body: some View {
+        NavigationStack {
+
+            ZStack {
+
+                Color(.systemBackground)
+                    .ignoresSafeArea()
+
+                VStack(spacing: 0) {
+
+                    header
+
+                    ScrollView {
+                        LazyVStack(spacing: 12) {
+
+                            ForEach(conversations) { conversation in
+                                ConversationRow(conversation: conversation)
+                            }
+                        }
+                        .padding()
+                    }
+                }
+
+                VStack {
+                    Spacer()
+
+                    Button {
+                        withAnimation(.spring()) {
+                            showCreateMenu.toggle()
+                        }
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.system(size: 24, weight: .semibold))
+                            .foregroundColor(.white)
+                            .frame(width: 65, height: 65)
+                            .background(.blue)
+                            .clipShape(Circle())
+                            .shadow(radius: 10)
+                    }
+                    .padding(.bottom, 30)
+                }
+
+                if showCreateMenu {
+                    CreateMenu(showMenu: $showCreateMenu)
+                }
+            }
+        }
+    }
+
+    private var header: some View {
+        HStack {
+
+            Text("Pulse")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+
+            Spacer()
+
+            Button {} label: {
+                Image(systemName: "magnifyingglass")
+                    .font(.title3)
+            }
+
+            Button {} label: {
+                Image(systemName: "person.badge.plus")
+                    .font(.title3)
+            }
+        }
+        .padding()
+    }
+}
